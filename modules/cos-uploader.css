@@ -1,0 +1,411 @@
+/* 腾讯云COS上传功能样式 */
+
+/* COS配置模态框样式 */
+#cosConfigModal .modal-content {
+    max-width: 500px;
+    margin: 50px auto;
+}
+
+#cosConfigForm .form-group {
+    margin-bottom: 20px;
+}
+
+#cosConfigForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #e5e5e5;
+}
+
+#cosConfigForm input,
+#cosConfigForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e5e5e5;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+#cosConfigForm input:focus,
+#cosConfigForm select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* 上传详情模态框样式 */
+#uploadDetailsModal .modal-content {
+    max-width: 600px;
+    margin: 50px auto;
+}
+
+.upload-details {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.upload-details h3 {
+    margin-bottom: 15px;
+    color: #007bff;
+}
+
+.upload-details p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.url-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.url-container input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e5e5e5;
+    font-size: 12px;
+    font-family: monospace;
+}
+
+.url-container button {
+    white-space: nowrap;
+}
+
+/* COS状态指示器样式 */
+.cos-status {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.cos-status i {
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.cos-status.configured {
+    background: rgba(40, 167, 69, 0.1);
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    color: #28a745;
+}
+
+.cos-status.configured i {
+    color: #28a745;
+}
+
+.cos-status.unconfigured {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    color: #ffc107;
+}
+
+.cos-status.unconfigured i {
+    color: #ffc107;
+}
+
+.cos-status:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 上传进度样式 */
+.upload-progress {
+    margin: 20px 0;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    transition: width 0.3s ease;
+    border-radius: 3px;
+}
+
+.progress-text {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #007bff;
+    text-align: center;
+}
+
+/* 文件上传区域样式 */
+.upload-area {
+    border: 2px dashed #333;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin: 20px 0;
+}
+
+.upload-area:hover {
+    border-color: #007bff;
+    background: rgba(0, 123, 255, 0.05);
+}
+
+.upload-area.dragover {
+    border-color: #007bff;
+    background: rgba(0, 123, 255, 0.1);
+}
+
+.upload-area i {
+    font-size: 48px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.upload-area h3 {
+    margin-bottom: 10px;
+    color: #e5e5e5;
+}
+
+.upload-area p {
+    color: #999;
+    font-size: 14px;
+}
+
+/* 文件信息样式 */
+.file-info {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.file-info h4 {
+    margin-bottom: 10px;
+    color: #007bff;
+}
+
+.file-info p {
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* 错误提示样式 */
+.error-message {
+    background: rgba(220, 53, 69, 0.1);
+    border: 1px solid #dc3545;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 15px 0;
+    color: #dc3545;
+}
+
+.error-message i {
+    margin-right: 8px;
+}
+
+/* 成功提示样式 */
+.success-message {
+    background: rgba(40, 167, 69, 0.1);
+    border: 1px solid #28a745;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 15px 0;
+    color: #28a745;
+}
+
+.success-message i {
+    margin-right: 8px;
+}
+
+/* 上传按钮状态样式 */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-uploading {
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-uploading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: upload-shine 2s infinite;
+}
+
+@keyframes upload-shine {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* 缩略图预览样式 */
+.thumbnail-preview {
+    width: 100%;
+    max-width: 300px;
+    margin: 15px auto;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.thumbnail-preview img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 管理员头部样式 */
+.admin-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* COS状态指示器 */
+.cos-status {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.cos-status.configured {
+    background: rgba(40, 167, 69, 0.1);
+    border: 1px solid #28a745;
+    color: #28a745;
+}
+
+.cos-status.not-configured {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid #ffc107;
+    color: #ffc107;
+}
+
+.cos-status i {
+    margin-right: 8px;
+}
+
+/* 媒体列表样式 */
+.media-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.media-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.media-preview {
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.media-preview img {
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.media-info {
+    flex: 1;
+    margin-right: 15px;
+}
+
+.media-info h4 {
+    margin-bottom: 5px;
+    color: #e5e5e5;
+}
+
+.media-info p {
+    margin-bottom: 3px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.media-item-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.image-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    #cosConfigModal .modal-content,
+    #uploadDetailsModal .modal-content {
+        margin: 20px;
+        max-width: none;
+    }
+    
+    .url-container {
+        flex-direction: column;
+    }
+    
+    .url-container button {
+        width: 100%;
+    }
+    
+    .upload-area {
+        padding: 30px 15px;
+    }
+    
+    .upload-area i {
+        font-size: 36px;
+    }
+    
+    .media-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .media-preview {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .media-info {
+        margin-right: 0;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+    
+    .media-item-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

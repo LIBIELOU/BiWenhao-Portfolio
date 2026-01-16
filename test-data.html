@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .item img {
+            max-width: 200px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .item video {
+            max-width: 400px;
+            margin: 10px 0;
+        }
+        .stats {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .stats strong {
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>静态数据测试</h1>
+    
+    <div class="stats">
+        <p><strong>数据状态:</strong> <span id="dataStatus">加载中...</span></p>
+        <p><strong>AIGC作品数量:</strong> <span id="aigcCount">-</span></p>
+        <p><strong>视频作品数量:</strong> <span id="videoCount">-</span></p>
+        <p><strong>作品集数量:</strong> <span id="portfolioCount">-</span></p>
+        <p><strong>幻灯片数量:</strong> <span id="slideCount">-</span></p>
+    </div>
+
+    <div class="section">
+        <h2>AIGC作品</h2>
+        <div id="aigcItems"></div>
+    </div>
+
+    <div class="section">
+        <h2>视频作品</h2>
+        <div id="videoItems"></div>
+    </div>
+
+    <div class="section">
+        <h2>作品集</h2>
+        <div id="portfolioItems"></div>
+    </div>
+
+    <div class="section">
+        <h2>幻灯片</h2>
+        <div id="slideItems"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('WEBSITE_DATA:', WEBSITE_DATA);
+            
+            // 更新统计信息
+            const dataStatus = document.getElementById('dataStatus');
+            const aigcCount = document.getElementById('aigcCount');
+            const videoCount = document.getElementById('videoCount');
+            const portfolioCount = document.getElementById('portfolioCount');
+            const slideCount = document.getElementById('slideCount');
+            
+            if (typeof WEBSITE_DATA !== 'undefined') {
+                dataStatus.textContent = '✓ 数据加载成功';
+                dataStatus.style.color = 'green';
+                
+                const contentData = WEBSITE_DATA.data.contentData || {};
+                const portfolioData = WEBSITE_DATA.data.portfolioData || [];
+                const slideData = WEBSITE_DATA.data.slideData || [];
+                
+                aigcCount.textContent = contentData.aigc?.items?.length || 0;
+                videoCount.textContent = contentData.videos?.items?.length || 0;
+                portfolioCount.textContent = portfolioData.length;
+                slideCount.textContent = slideData.length;
+                
+                // 显示AIGC作品
+                const aigcContainer = document.getElementById('aigcItems');
+                if (contentData.aigc?.items) {
+                    contentData.aigc.items.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'item';
+                        div.innerHTML = `
+                            <h3>${item.title}</h3>
+                            <p>${item.description}</p>
+                            <p><strong>类型:</strong> ${item.type}</p>
+                            ${item.image ? `<img src="${item.image}" alt="${item.title}" onerror="this.style.display='none'">` : ''}
+                            ${item.videoUrl ? `<video controls src="${item.videoUrl}"></video>` : ''}
+                        `;
+                        aigcContainer.appendChild(div);
+                    });
+                }
+                
+                // 显示视频作品
+                const videoContainer = document.getElementById('videoItems');
+                if (contentData.videos?.items) {
+                    contentData.videos.items.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'item';
+                        div.innerHTML = `
+                            <h3>${item.title}</h3>
+                            <p>${item.description}</p>
+                            ${item.thumbnail ? `<img src="${item.thumbnail}" alt="${item.title}" onerror="this.style.display='none'">` : ''}
+                            ${item.videoUrl ? `<video controls src="${item.videoUrl}"></video>` : ''}
+                        `;
+                        videoContainer.appendChild(div);
+                    });
+                }
+                
+                // 显示作品集
+                const portfolioContainer = document.getElementById('portfolioItems');
+                portfolioData.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'item';
+                    div.innerHTML = `
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        <p><strong>分类:</strong> ${item.categoryName}</p>
+                        <p><strong>时长:</strong> ${item.duration}</p>
+                        ${item.thumbnail ? `<img src="${item.thumbnail}" alt="${item.title}" onerror="this.style.display='none'">` : ''}
+                        ${item.videoUrl ? `<video controls src="${item.videoUrl}"></video>` : ''}
+                    `;
+                    portfolioContainer.appendChild(div);
+                });
+                
+                // 显示幻灯片
+                const slideContainer = document.getElementById('slideItems');
+                slideData.forEach(slide => {
+                    const div = document.createElement('div');
+                    div.className = 'item';
+                    div.innerHTML = `
+                        <h3>${slide.title}</h3>
+                        <p>${slide.subtitle}</p>
+                        ${slide.image ? `<img src="${slide.image}" alt="${slide.title}" onerror="this.style.display='none'">` : ''}
+                    `;
+                    slideContainer.appendChild(div);
+                });
+                
+            } else {
+                dataStatus.textContent = '✗ 数据加载失败';
+                dataStatus.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>

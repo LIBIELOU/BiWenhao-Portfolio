@@ -1,0 +1,338 @@
+/* 视频内容分析结果样式 */
+.video-analysis-results {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+    animation: fadeIn 0.3s ease;
+}
+
+.analysis-results-content {
+    background: white;
+    border-radius: 10px;
+    max-width: 90%;
+    max-height: 90%;
+    width: 600px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+.analysis-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    background: #f8f9fa;
+}
+
+.analysis-results-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.analysis-sections {
+    padding: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.analysis-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.analysis-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.analysis-section h4 {
+    margin: 0 0 15px 0;
+    font-size: 1.1rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+}
+
+.analysis-section h4::before {
+    content: '';
+    width: 4px;
+    height: 16px;
+    background: #007bff;
+    margin-right: 10px;
+    border-radius: 2px;
+}
+
+.analysis-section p {
+    margin: 8px 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* 颜色调色板 */
+.color-palette {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+}
+
+/* 推荐标签 */
+.suggested-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.tag {
+    background: #e9ecef;
+    color: #495057;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.tag:hover {
+    background: #007bff;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.tag.selected {
+    background: #007bff;
+    color: white;
+    border-color: #0056b3;
+}
+
+/* 关键帧列表 */
+.key-frames {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.key-frame-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 4px solid #007bff;
+    transition: all 0.2s ease;
+}
+
+.key-frame-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.key-frame-item .time {
+    font-weight: bold;
+    color: #007bff;
+    min-width: 60px;
+}
+
+.key-frame-item .type {
+    flex: 1;
+    margin: 0 15px;
+    color: #495057;
+}
+
+.key-frame-item .score {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/* 分析操作按钮 */
+.analysis-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px;
+    border-top: 1px solid #eee;
+    background: #f8f9fa;
+}
+
+/* 分析进度指示器 */
+.analysis-progress {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.analysis-progress-icon {
+    font-size: 3rem;
+    color: #007bff;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+.analysis-progress-text {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.analysis-progress-details {
+    font-size: 0.9rem;
+    color: #999;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .analysis-results-content {
+        width: 95%;
+        max-height: 95%;
+    }
+    
+    .analysis-results-header {
+        padding: 15px;
+    }
+    
+    .analysis-sections {
+        padding: 15px;
+    }
+    
+    .analysis-section {
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+    }
+    
+    .analysis-actions {
+        padding: 15px;
+        flex-direction: column;
+    }
+    
+    .analysis-actions button {
+        width: 100%;
+    }
+    
+    .key-frame-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .key-frame-item .time {
+        min-width: auto;
+    }
+    
+    .key-frame-item .type {
+        margin: 0;
+    }
+    
+    .color-palette {
+        justify-content: center;
+    }
+}
+
+/* 上传表单增强 */
+.upload-form .analysis-preview {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px dashed #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+
+.analysis-preview h4 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: #555;
+}
+
+.analysis-preview .tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.analysis-preview .tag {
+    background: #e9ecef;
+    color: #495057;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.analysis-preview .tag:hover {
+    background: #007bff;
+    color: white;
+}
+
+.analysis-preview .category-suggestion {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #e7f3ff;
+    border-left: 4px solid #007bff;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #0056b3;
+}
